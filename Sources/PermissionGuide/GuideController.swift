@@ -7,6 +7,7 @@ final class GuideController {
     private var panel: GuidePanel?
     private var kind: PermissionKind = .accessibility
     private var completion: ((Bool) -> Void)?
+    private var isGranted: (@MainActor @Sendable () -> Bool)?
     private var trackTimer: Timer?
     private var pollTimer: Timer?
     private var observer: NSObjectProtocol?
@@ -17,9 +18,11 @@ final class GuideController {
     private var reduceMotionNow: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
     private var generation = 0
 
-    func present(_ kind: PermissionKind, appURL: URL, appName: String?, completion: @escaping (Bool) -> Void) {
+    func present(_ kind: PermissionKind, appURL: URL, appName: String?, isGranted: (@MainActor @Sendable () -> Bool)?,
+                 completion: @escaping (Bool) -> Void) {
         if self.completion != nil { dismiss(granted: false) }
         self.kind = kind
+        self.isGranted = isGranted
         self.completion = completion
         finishing = false
         fadingOut = false
@@ -61,7 +64,7 @@ final class GuideController {
     }
 
     private func checkGranted() {
-        guard !finishing, completion != nil, PermissionGuide.status(kind) else { return }
+        guard !finishing, completion != nil, (isGranted?() ?? PermissionGuide.status(kind)) else { return }
         finishing = true
         pollTimer?.invalidate(); pollTimer = nil
         panel?.showGranted()

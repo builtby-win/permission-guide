@@ -3,18 +3,18 @@ import Foundation
 /// Built-in UI strings, resolved from the user's preferred languages (English fallback).
 /// Embedded in code rather than a resource bundle so static-library and xcframework consumers need nothing extra.
 enum Strings {
-    enum Key: Int { case dragTitle, dragHint, doneTitle, doneHint, close }
+    enum Key: Int { case dragTitle, dragHint, doneTitle, doneHint, close, audioDragTitle, audioDragHint }
 
     /// `doneHint` contains a single `%@` for the app name.
     private static let table: [String: [String]] = [
-        "en": ["Drag into the list above", "Then turn it on.", "All set", "%@ has access.", "Close"],
-        "es": ["Arrastra a la lista de arriba", "Luego actívalo.", "Todo listo", "%@ tiene acceso.", "Cerrar"],
-        "fr": ["Faites glisser dans la liste ci-dessus", "Puis activez-la.", "C’est prêt", "%@ a accès.", "Fermer"],
-        "de": ["In die Liste oben ziehen", "Dann einschalten.", "Fertig", "%@ hat Zugriff.", "Schließen"],
-        "pt": ["Arraste para a lista acima", "Depois ative.", "Tudo pronto", "%@ tem acesso.", "Fechar"],
-        "ja": ["上のリストにドラッグ", "その後オンにします。", "完了", "%@ にアクセスが許可されました。", "閉じる"],
-        "ko": ["위 목록으로 드래그하세요", "그런 다음 켜세요.", "완료", "%@에 접근 권한이 있습니다.", "닫기"],
-        "zh": ["拖到上方列表中", "然后打开开关。", "已完成", "%@ 已获得权限。", "关闭"],
+        "en": ["Drag into the list above", "Then turn it on.", "All set", "%@ has access.", "Close", "Drag into the audio-only list", "“System Audio Recording Only”"],
+        "es": ["Arrastra a la lista de arriba", "Luego actívalo.", "Todo listo", "%@ tiene acceso.", "Cerrar", "Arrastra a la lista solo de audio", "«Solo grabación de audio del sistema»"],
+        "fr": ["Faites glisser dans la liste ci-dessus", "Puis activez-la.", "C’est prêt", "%@ a accès.", "Fermer", "Glissez dans la liste audio seul", "« Enregistrement audio système seulement »"],
+        "de": ["In die Liste oben ziehen", "Dann einschalten.", "Fertig", "%@ hat Zugriff.", "Schließen", "In die reine Audio-Liste ziehen", "„Nur Systemaudioaufnahme“"],
+        "pt": ["Arraste para a lista acima", "Depois ative.", "Tudo pronto", "%@ tem acesso.", "Fechar", "Arraste para a lista só de áudio", "“Somente gravação de áudio do sistema”"],
+        "ja": ["上のリストにドラッグ", "その後オンにします。", "完了", "%@ にアクセスが許可されました。", "閉じる", "音声のみのリストにドラッグ", "「システムオーディオの録音のみ」"],
+        "ko": ["위 목록으로 드래그하세요", "그런 다음 켜세요.", "완료", "%@에 접근 권한이 있습니다.", "닫기", "오디오 전용 목록으로 드래그", "“시스템 오디오 녹음 전용”"],
+        "zh": ["拖到上方列表中", "然后打开开关。", "已完成", "%@ 已获得权限。", "关闭", "拖到仅音频列表中", "“仅系统音频录制”"],
     ]
 
     static func string(_ key: Key, languages: [String] = Locale.preferredLanguages) -> String {

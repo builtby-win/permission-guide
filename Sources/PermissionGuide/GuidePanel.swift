@@ -14,8 +14,8 @@ final class GuidePanel: NSPanel {
     private var shown = false
 
     @MainActor
-    init(appURL: URL, appName: String) {
-        card = CardView(appURL: appURL, appName: appName)
+    init(appURL: URL, appName: String, kind: PermissionKind) {
+        card = CardView(appURL: appURL, appName: appName, kind: kind)
         super.init(contentRect: NSRect(origin: .zero, size: CardView.size),
                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isOpaque = false
@@ -63,15 +63,19 @@ final class CardView: NSView {
     static let size = NSSize(width: 520, height: 80)
 
     private let badge = Badge()
-    private let title = NSTextField(labelWithString: Strings.string(.dragTitle))
-    private let hint = NSTextField(labelWithString: Strings.string(.dragHint))
+    private let title: NSTextField
+    private let hint: NSTextField
     private let tile: DragTile
     private let close = NSButton()
     private let appName: String
     var onClose: () -> Void = {}
 
-    init(appURL: URL, appName: String) {
+    init(appURL: URL, appName: String, kind: PermissionKind) {
         self.appName = appName
+        // The audio permission has two lists in one pane; name the one to drag into.
+        let audio = kind == .systemAudioRecording
+        title = NSTextField(labelWithString: Strings.string(audio ? .audioDragTitle : .dragTitle))
+        hint = NSTextField(labelWithString: Strings.string(audio ? .audioDragHint : .dragHint))
         tile = DragTile(appURL: appURL, appName: appName)
         super.init(frame: NSRect(origin: .zero, size: Self.size))
         wantsLayer = true

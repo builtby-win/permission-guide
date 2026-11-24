@@ -32,7 +32,7 @@ final class GuideController {
         NSWorkspace.shared.open(kind.paneURL)
 
         let name = resolveAppName(appName, appURL: appURL)
-        let p = GuidePanel(appURL: appURL, appName: name)
+        let p = GuidePanel(appURL: appURL, appName: name, kind: kind)
         p.onClose = { [weak self] in self?.dismiss(granted: false) }
         panel = p
 

@@ -75,7 +75,10 @@ final class CardView: NSView {
         // The audio permission has two lists in one pane; name the one to drag into.
         let audio = kind == .systemAudioRecording
         title = NSTextField(labelWithString: Strings.string(audio ? .audioDragTitle : .dragTitle))
-        hint = NSTextField(labelWithString: Strings.string(audio ? .audioDragHint : .dragHint))
+        // macOS 27.3+ wraps granting Accessibility in extra consent prompts; point the user at them (wording is OS-agnostic).
+        let hintKey: Strings.Key = audio ? .audioDragHint : kind == .accessibility ? .warnHint : .dragHint
+        hint = NSTextField(labelWithString: Strings.string(hintKey))
+        hint.toolTip = hint.stringValue
         tile = DragTile(appURL: appURL, appName: appName)
         super.init(frame: NSRect(origin: .zero, size: Self.size))
         wantsLayer = true
@@ -144,6 +147,7 @@ final class CardView: NSView {
         badge.showCheck()
         swap(title, Strings.string(.doneTitle))
         swap(hint, String(format: Strings.string(.doneHint), appName))
+        hint.toolTip = nil
         tile.isEnabled = false
         close.isHidden = true
         NSAnimationContext.runAnimationGroup { ctx in
